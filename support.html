@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>製品ご利用お客様サポート | エアリフAIREF（株）中部エアークリーナー</title>
+<meta name="description" content="空調に関するご質問やお困りごとを解決いたします。AIチャットサポート、よくあるご質問、取扱説明書、エラーコード検索など、製品ご利用に関するサポート情報をご案内します。" />
+
+<!-- 本番サイトのCSSを参照（chubu-ac-pageと同じ構成） -->
+<link rel='stylesheet' href='assets/css/reset.css' type='text/css' media='all' />
+<link rel='stylesheet' href='assets/css/class.css' type='text/css' media='all' />
+<link rel='stylesheet' href='assets/css/common.css' type='text/css' media='all' />
+
+<style>
+/* ========== サポートページ固有スタイル ========== */
+
+/* キービジュアル（support用） */
+.keyvisual--support {
+    background-image: url('images/bg_keyvisual.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .keyvisual--support {
+        background-image: url('images/bg_keyvisual@2x.jpg');
+    }
+}
+
+/* サポートコンテナ */
+.Support-container {
+    display: flex;
+    gap: 4rem;
+    padding-top: 5rem;
+    padding-bottom: 8rem;
+}
+
+/* サイドバー */
+.Support-sidebar {
+    width: 28rem;
+    flex-shrink: 0;
+    position: sticky;
+    top: 10rem;
+    height: fit-content;
+}
+
+.Support-nav {
+    background: #fff;
+    border: 1px solid #E1E6DF;
+    border-radius: 0;
+}
+
+.Support-nav__item {
+    display: flex;
+    align-items: center;
+    padding: 1.8rem 2rem;
+    cursor: pointer;
+    border-bottom: 1px solid #E1E6DF;
+    transition: all 0.3s ease;
+    color: #6F6F6F;
+    text-decoration: none;
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.Support-nav__item:last-child {
+    border-bottom: none;
+}
+
+.Support-nav__item:hover {
+    background: #F7F7F7;
+    color: #009B4C;
+}
+
+.Support-nav__item.is-active {
+    background: #009B4C;
+    color: #fff;
+}
+
+.Support-nav__item.is-active .Support-nav__icon svg {
+    fill: #fff;
+}
+
+.Support-nav__icon {
+    width: 2.4rem;
+    height: 2.4rem;
+    margin-right: 1.2rem;
+    flex-shrink: 0;
+}
+
+.Support-nav__icon svg {
+    width: 100%;
+    height: 100%;
+    fill: #009B4C;
+    transition: fill 0.3s ease;
+}
+
+/* メインコンテンツ */
+.Support-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.Support-section {
+    display: none;
+    background: #fff;
+    border: 1px solid #E1E6DF;
+    padding: 4rem;
+}
+
+.Support-section.is-active {
+    display: block;
+}
+
+.Support-section__title {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #009B4C;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid #009B4C;
+}
+
+.Support-section__description {
+    font-size: 1.6rem;
+    color: #6F6F6F;
+    margin-bottom: 3rem;
+    line-height: 1.875;
+}
+
+/* AIチャットセクション */
+.Chat-catchcopy {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.Chat-iframe-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 3rem 0;
+}
+
+.Chat-iframe-wrapper iframe {
+    max-width: 100%;
+    border: 1px solid #E1E6DF;
+}
+
+.Chat-notice {
+    background: #F7F7F7;
+    padding: 1.5rem 2rem;
+    font-size: 1.4rem;
+    color: #6F6F6F;
+    text-align: center;
+}
+
+/* FAQ（アコーディオン） */
+.Faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.Faq-item {
+    border: 1px solid #E1E6DF;
+}
+
+.Faq-question {
+    display: flex;
+    align-items: center;
+    padding: 2rem;
+    background: #F7F7F7;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    border: none;
+    width: 100%;
+    text-align: left;
+}
+
+.Faq-question:hover {
+    background: #E1E6DF;
+}
+
+.Faq-question.is-open {
+    background: #009B4C;
+    color: #fff;
+}
+
+.Faq-question__icon {
+    width: 3.2rem;
+    height: 3.2rem;
+    background: #009B4C;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.6rem;
+    margin-right: 1.5rem;
+    flex-shrink: 0;
+}
+
+.Faq-question.is-open .Faq-question__icon {
+    background: #fff;
+    color: #009B4C;
+}
+
+.Faq-question__text {
+    flex: 1;
+    font-size: 1.6rem;
+    font-weight: 500;
+}
+
+.Faq-question__toggle {
+    width: 2.4rem;
+    height: 2.4rem;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.Faq-question__toggle::before,
+.Faq-question__toggle::after {
+    content: '';
+    position: absolute;
+    background: #6F6F6F;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.Faq-question.is-open .Faq-question__toggle::before,
+.Faq-question.is-open .Faq-question__toggle::after {
+    background: #fff;
+}
+
+.Faq-question__toggle::before {
+    width: 1.6rem;
+    height: 2px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.Faq-question__toggle::after {
+    width: 2px;
+    height: 1.6rem;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.Faq-question.is-open .Faq-question__toggle::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.Faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.Faq-answer.is-open {
+    max-height: 50rem;
+}
+
+.Faq-answer__inner {
+    padding: 2rem;
+    background: #fff;
+    display: flex;
+    align-items: flex-start;
+}
+
+.Faq-answer__icon {
+    width: 3.2rem;
+    height: 3.2rem;
+    background: #f39c12;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.6rem;
+    margin-right: 1.5rem;
+    flex-shrink: 0;
+}
+
+.Faq-answer__text {
+    font-size: 1.5rem;
+    line-height: 1.875;
+    color: #6F6F6F;
+}
+
+.Faq-contact-link {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: #009B4C;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.Faq-contact-link:hover {
+    text-decoration: underline;
+}
+
+/* 取扱説明書ライブラリ */
+.Manual-guide {
+    background: #F7F7F7;
+    padding: 3rem;
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.Manual-guide__title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: #333;
+}
+
+.Manual-guide__image {
+    background: #fff;
+    border: 2px dashed #E1E6DF;
+    padding: 4rem;
+    margin-bottom: 2rem;
+}
+
+.Manual-guide__image svg {
+    width: 20rem;
+    height: 15rem;
+    fill: #6F6F6F;
+}
+
+.Manual-guide__caption {
+    font-size: 1.4rem;
+    color: #6F6F6F;
+    line-height: 1.8;
+}
+
+/* セルフメンテナンスガイド */
+.Maintenance-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+.Maintenance-card {
+    background: #F7F7F7;
+    padding: 3rem;
+}
+
+.Maintenance-card__title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 0.8rem;
+}
+
+.Maintenance-card__subtitle {
+    font-size: 1.4rem;
+    color: #6F6F6F;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #E1E6DF;
+}
+
+.Maintenance-step {
+    display: flex;
+    margin-bottom: 2rem;
+}
+
+.Maintenance-step:last-child {
+    margin-bottom: 0;
+}
+
+.Maintenance-step__number {
+    width: 4rem;
+    height: 4rem;
+    background: #009B4C;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-right: 1.5rem;
+    flex-shrink: 0;
+}
+
+.Maintenance-step__content h4 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.Maintenance-step__content p {
+    font-size: 1.4rem;
+    color: #6F6F6F;
+    line-height: 1.7;
+}
+
+.Maintenance-merit {
+    display: flex;
+    margin-bottom: 2rem;
+}
+
+.Maintenance-merit:last-of-type {
+    margin-bottom: 2.5rem;
+}
+
+.Maintenance-merit__icon {
+    width: 4rem;
+    height: 4rem;
+    background: #27ae60;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1.5rem;
+    flex-shrink: 0;
+}
+
+.Maintenance-merit__icon svg {
+    width: 2rem;
+    height: 2rem;
+    fill: #fff;
+}
+
+.Maintenance-merit__content h4 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.Maintenance-merit__content p {
+    font-size: 1.4rem;
+    color: #6F6F6F;
+    line-height: 1.7;
+}
+
+/* エラーコード検索 */
+.Error-search-box {
+    margin-bottom: 2.5rem;
+}
+
+.Error-search-input {
+    width: 100%;
+    padding: 1.5rem 2rem;
+    font-size: 1.6rem;
+    border: 1px solid #E1E6DF;
+    transition: border-color 0.3s ease;
+    font-family: 'Noto Sans JP', sans-serif;
+}
+
+.Error-search-input:focus {
+    outline: none;
+    border-color: #009B4C;
+}
+
+.Error-table-wrapper {
+    overflow-x: auto;
+    margin-bottom: 2.5rem;
+}
+
+.Error-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.4rem;
+}
+
+.Error-table th {
+    background: #009B4C;
+    color: #fff;
+    padding: 1.5rem;
+    text-align: left;
+    font-weight: 500;
+}
+
+.Error-table td {
+    padding: 1.5rem;
+    border-bottom: 1px solid #E1E6DF;
+    vertical-align: top;
+}
+
+.Error-table tr:hover td {
+    background: #F7F7F7;
+}
+
+.Error-code {
+    font-weight: 700;
+    color: #009B4C;
+    white-space: nowrap;
+}
+
+.Error-type {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 0;
+    font-size: 1.2rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.Error-type.is-indoor {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.Error-type.is-outdoor {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.Error-type.is-system {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.Error-type.is-warning {
+    background: #fff8e1;
+    color: #f57f17;
+}
+
+.Error-type.is-info {
+    background: #f3e5f5;
+    color: #7b1fa2;
+}
+
+.Error-notice {
+    background: #F7F7F7;
+    padding: 1.5rem 2rem;
+    font-size: 1.4rem;
+    color: #6F6F6F;
+}
+
+/* 修理・点検のご相談 */
+.Repair-intro {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.Repair-advice {
+    background: #F7F7F7;
+    border-left: 4px solid #009B4C;
+    padding: 2rem;
+    margin-top: 3rem;
+}
+
+.Repair-advice__title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+.Repair-advice p {
+    font-size: 1.4rem;
+    color: #6F6F6F;
+    line-height: 1.7;
+}
+
+/* ボタンセンター配置 */
+.Button-center {
+    text-align: center;
+}
+
+.Button-center .Button {
+    display: inline-block;
+}
+
+/* モバイルメニュー */
+.Support-mobile-toggle {
+    display: none;
+    width: 100%;
+    padding: 1.5rem;
+    background: #009B4C;
+    color: #fff;
+    border: none;
+    font-size: 1.6rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-bottom: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.Support-mobile-toggle svg {
+    width: 2rem;
+    height: 2rem;
+    fill: #fff;
+}
+
+/* ========== レスポンシブ ========== */
+
+@media screen and (max-width:968px) {
+    .Support-container {
+        flex-direction: column;
+        padding-top: 3rem;
+        gap: 2.5rem;
+    }
+
+    .Support-sidebar {
+        width: 100%;
+        position: relative;
+        top: 0;
+    }
+
+    .Support-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        background: transparent;
+        border: none;
+    }
+
+    .Support-nav__item {
+        flex: 1 1 calc(33.333% - 1rem);
+        min-width: 18rem;
+        background: #fff;
+        border: 1px solid #E1E6DF;
+        justify-content: center;
+        text-align: center;
+        padding: 1.5rem 1rem;
+    }
+
+    .Support-nav__item.is-active {
+        border-color: #009B4C;
+    }
+
+    .Support-nav__icon {
+        margin-right: 0.8rem;
+    }
+
+    .Support-section {
+        padding: 3rem 2rem;
+    }
+
+    .Maintenance-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .keyvisual__inner {
+        height: 30rem;
+    }
+
+    .keyvisual__title {
+        font-size: 2.4rem;
+    }
+}
+
+@media screen and (max-width:768px) {
+    .Support-mobile-toggle {
+        display: flex;
+        font-size: 2rem;
+        padding: 1.8rem;
+    }
+
+    .Support-nav {
+        display: none;
+        flex-direction: column;
+    }
+
+    .Support-nav.is-open {
+        display: flex;
+    }
+
+    .Support-nav__item {
+        flex: none;
+        width: 100%;
+        justify-content: flex-start;
+        text-align: left;
+        font-size: 2rem;
+        padding: 2rem;
+    }
+
+    .Support-nav__icon {
+        width: 2.8rem;
+        height: 2.8rem;
+    }
+
+    .Support-section {
+        padding: 2.5rem 1.5rem;
+    }
+
+    .Support-section__title {
+        font-size: 2.8rem;
+    }
+
+    .Support-section__description {
+        font-size: 1.8rem;
+        line-height: 1.9;
+    }
+
+    .Chat-catchcopy {
+        font-size: 2.2rem;
+    }
+
+    .Chat-description {
+        font-size: 1.7rem;
+    }
+
+    .Chat-notice {
+        font-size: 1.6rem;
+    }
+
+    .Chat-iframe-wrapper iframe {
+        width: 100%;
+        height: 75rem;
+    }
+
+    .Faq-question {
+        padding: 1.5rem;
+    }
+
+    .Faq-question__icon,
+    .Faq-answer__icon {
+        width: 3.2rem;
+        height: 3.2rem;
+        font-size: 1.8rem;
+    }
+
+    .Faq-question__text {
+        font-size: 1.8rem;
+    }
+
+    .Faq-answer__text {
+        font-size: 1.7rem;
+        line-height: 1.9;
+    }
+
+    .Faq-contact-link {
+        font-size: 1.7rem;
+    }
+
+    .Error-table {
+        font-size: 1.6rem;
+    }
+
+    .Error-table th,
+    .Error-table td {
+        padding: 1.2rem 1rem;
+    }
+
+    .Error-search-input {
+        font-size: 1.8rem;
+    }
+
+    .Error-notice {
+        font-size: 1.6rem;
+    }
+
+    .Manual-guide {
+        padding: 2rem;
+    }
+
+    .Manual-guide__title {
+        font-size: 2rem;
+    }
+
+    .Manual-guide__caption {
+        font-size: 1.7rem;
+        line-height: 1.9;
+    }
+
+    .Maintenance-card {
+        padding: 2rem;
+    }
+
+    .Maintenance-card__title {
+        font-size: 2rem;
+    }
+
+    .Maintenance-card__subtitle {
+        font-size: 1.7rem;
+    }
+
+    .Maintenance-step__number {
+        font-size: 1.4rem;
+    }
+
+    .Maintenance-step__content h4 {
+        font-size: 1.9rem;
+    }
+
+    .Maintenance-step__content p {
+        font-size: 1.7rem;
+        line-height: 1.8;
+    }
+
+    .Maintenance-merit__content h4 {
+        font-size: 1.8rem;
+    }
+
+    .Maintenance-merit__content p {
+        font-size: 1.7rem;
+        line-height: 1.8;
+    }
+
+    .Repair-checklist li {
+        font-size: 1.7rem;
+    }
+
+    .Repair-advice__title {
+        font-size: 1.8rem;
+    }
+
+    .Repair-advice p {
+        font-size: 1.7rem;
+        line-height: 1.8;
+    }
+
+    .keyvisual__inner {
+        height: 25rem;
+        padding-top: 12.6rem;
+    }
+
+    .keyvisual__title {
+        font-size: 2.8rem;
+    }
+
+    .keyvisual__title::before {
+        font-size: 1.4rem;
+    }
+}
+
+/* アクセシビリティ */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* フォーカススタイル */
+.Support-nav__item:focus,
+.Faq-question:focus,
+.Error-search-input:focus {
+    outline: 2px solid #009B4C;
+    outline-offset: 2px;
+}
+
+/* アニメーション軽減設定対応 */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* 緑色ボタン */
+.Button--green {
+    max-width: 45rem;
+}
+.Button--green a {
+    background: #009B4C;
+    border-color: #009B4C;
+    padding: 0 4rem;
+}
+.Button--green a:hover {
+    background: #fff;
+    color: #009B4C;
+}
+.Button--green a::after {
+    background-image: url('assets/images/common/icon_arrow-white.svg');
+}
+.Button--green a:hover::after {
+    background-image: url('assets/images/common/icon_arrow-green.svg');
+}
+
+/* ヘッダー「製品サポート」背景色 */
+.header-nav__item a[href="support.html"] {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 0 1.5rem;
+}
+/* 製品サポートとお問い合わせの隙間を無くす */
+.header-nav__item:has(a[href="support.html"]) {
+    margin-right: 0;
+}
+
+/* ボタン余白調整 */
+.Button-center .Button a {
+    padding: 1.5rem 4rem;
+    height: auto;
+}
+
+/* ステップ画像 */
+.Maintenance-step__image {
+    margin-bottom: 1rem;
+    max-width: 20rem;
+}
+.Maintenance-step__image img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+/* モバイル用ボタン調整 */
+@media screen and (max-width: 768px) {
+    .Button--green {
+        max-width: 100%;
+    }
+    .Button-center .Button,
+    .Repair-intro .Button {
+        max-width: 100%;
+    }
+    .Button-center .Button a,
+    .Repair-intro .Button a {
+        padding: 1.4rem 4.5rem 1.4rem 1.5rem;
+        font-size: 1.8rem;
+    }
+    .Button-center .Button a::after,
+    .Repair-intro .Button a::after {
+        right: 1rem;
+        width: 1rem;
+        height: 0.7rem;
+    }
+}
+
+/* ===== チャットボット（右下固定） ===== */
+.bot-bear {
+    position: fixed;
+    bottom: 70px;
+    right: 0;
+    width: 160px;
+    height: auto;
+    z-index: 999;
+    pointer-events: none;
+}
+
+/* DocsBotボタンサイズ調整 */
+#docsbotai-root button {
+    width: 70px !important;
+    height: 70px !important;
+}
+
+#docsbotai-root button svg {
+    width: 32px !important;
+    height: 32px !important;
+}
+
+#docsbotai-root button span {
+    font-size: 20px !important;
+}
+
+.floating-button-label {
+    font-size: 20px !important;
+}
+</style>
+</head>
+<body>
+
+<!-- ***** ヘッダー ***** -->
+<header class="header">
+    <div class="fullwidth sp_basewidth">
+        <div class="header__inner pcflexCB">
+            <h1 class="header-logo">
+                <a href="https://www.chubu-ac.co.jp"><img src="assets/images/common/logo.png" srcset="assets/images/common/logo.png 1x, assets/images/common/logo@2x.png 2x" alt="中部エアクリーナー"></a>
+            </h1>
+            <!-- ***** グローバルナビ *****-->
+            <nav class="header-nav">
+                <div class="sp_basewidth">
+                    <ul class="header-nav__inner">
+                        <li class="header-nav__item"><a href="https://www.chubu-ac.co.jp">TOP</a></li>
+                        <li class="header-nav__item"><a href="https://www.chubu-ac.co.jp/air">本来の空調とは</a></li>
+                        <li class="header-nav__item"><a href="https://www.chubu-ac.co.jp/service">技術・サービス</a></li>
+                        <li class="header-nav__item header-nav__item--has">
+                            <span>施工実績</span>
+                            <div class="header-nav-child">
+                                <div class="maxwidth sp_basewidth">
+                                    <p class="header-nav-child__title" data-en="WORKS">施工実績</p>
+                                    <div class="header-nav-child__inner">
+                                        <div class="header-nav-child__item">
+                                            <a href="https://www.chubu-ac.co.jp/works/works-350/">
+                                                <figure class="header-nav-child__item__image"><img src="assets/uploads/2023/08/icon_works2.svg" alt="工場"><img src="assets/uploads/2023/08/icon_works2_on.svg" alt="工場"></figure>
+                                                <span class="header-nav-child__item__title">工場</span>
+                                            </a>
+                                        </div>
+                                        <div class="header-nav-child__item">
+                                            <a href="https://www.chubu-ac.co.jp/works/works-349/">
+                                                <figure class="header-nav-child__item__image"><img src="assets/uploads/2023/08/icon_works1.svg" alt="病院"><img src="assets/uploads/2023/08/icon_works1_on.svg" alt="病院"></figure>
+                                                <span class="header-nav-child__item__title">病院</span>
+                                            </a>
+                                        </div>
+                                        <div class="header-nav-child__item">
+                                            <a href="https://www.chubu-ac.co.jp/works/works-351/">
+                                                <figure class="header-nav-child__item__image"><img src="assets/uploads/2023/08/icon_works3.svg" alt="公共施設"><img src="assets/uploads/2023/08/icon_works3_on.svg" alt="公共施設"></figure>
+                                                <span class="header-nav-child__item__title">公共施設</span>
+                                            </a>
+                                        </div>
+                                        <div class="header-nav-child__item">
+                                            <a href="https://www.chubu-ac.co.jp/works/works-352/">
+                                                <figure class="header-nav-child__item__image"><img src="assets/uploads/2023/08/icon_works4.svg" alt="その他商業施設"><img src="assets/uploads/2023/08/icon_works4_on.svg" alt="その他商業施設"></figure>
+                                                <span class="header-nav-child__item__title">その他商業施設</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="header-nav__item header-nav__item--has">
+                            <span>会社案内</span>
+                            <div class="header-nav-child">
+                                <div class="maxwidth sp_basewidth">
+                                    <p class="header-nav-child__title" data-en="COMPANY">会社案内</p>
+                                    <div class="header-nav-child__inner">
+                                        <div class="header-nav-child__item">
+                                            <a href="https://www.chubu-ac.co.jp/company/message">
+                                                <figure class="header-nav-child__item__image"><img src="assets/images/common/icon_company-nav1-gray.svg" alt="トップメッセージ"><img src="assets/images/common/icon_company-nav1-white.svg" alt="トップメッセージ"></figure>
+                                                <span class="header-nav-child__item__title">トップメッセージ</span>
+                                            </a>
+                                        </div>
+                                        <div class="header-nav-child__item">
+                                            <a href="https://www.chubu-ac.co.jp/company/overview">
+                                                <figure class="header-nav-child__item__image"><img src="assets/images/common/icon_company-nav2-gray.svg" alt="会社概要・沿革"><img src="assets/images/common/icon_company-nav2-white.svg" alt="会社概要・沿革"></figure>
+                                                <span class="header-nav-child__item__title">会社概要・主要取引先・<br>沿革</span>
+                                            </a>
+                                        </div>
+                                        <div class="header-nav-child__item">
+                                            <a href="https://www.chubu-ac.co.jp/company/overview#Access">
+                                                <figure class="header-nav-child__item__image"><img src="assets/images/common/icon_company-nav9-gray.svg" alt="事業所"><img src="assets/images/common/icon_company-nav9-white.svg" alt="事業所"></figure>
+                                                <span class="header-nav-child__item__title">事業所</span>
+                                            </a>
+                                        </div>
+                                        <div class="header-nav-child__item">
+                                            <a href="https://www.chubu-ac.co.jp/company/overview#Group">
+                                                <figure class="header-nav-child__item__image"><img src="assets/images/common/icon_company-nav10-gray.svg" alt="グループ会社"><img src="assets/images/common/icon_company-nav10-white.svg" alt="グループ会社"></figure>
+                                                <span class="header-nav-child__item__title">グループ会社</span>
+                                            </a>
+                                        </div>
+                                        <div class="header-nav-child__item">
+                                            <a href="https://www.chubu-ac.co.jp/company/quality">
+                                                <figure class="header-nav-child__item__image"><img src="assets/images/common/icon_company-nav3-gray.svg" alt="品質への取り組み"><img src="assets/images/common/icon_company-nav3-white.svg" alt="品質への取り組み"></figure>
+                                                <span class="header-nav-child__item__title">品質への取り組み</span>
+                                            </a>
+                                        </div>
+                                        <div class="header-nav-child__item">
+                                            <a href="https://www.chubu-ac.co.jp/company/security">
+                                                <figure class="header-nav-child__item__image"><img src="assets/images/common/icon_company-nav4-gray.svg" alt="安全・危機管理"><img src="assets/images/common/icon_company-nav4-white.svg" alt="安全・危機管理"></figure>
+                                                <span class="header-nav-child__item__title">安全・危機管理</span>
+                                            </a>
+                                        </div>
+                                        <div class="header-nav-child__item">
+                                            <a href="https://www.chubu-ac.co.jp/company/csr">
+                                                <figure class="header-nav-child__item__image"><img src="assets/images/common/icon_company-nav5-gray.svg" alt="CSR"><img src="assets/images/common/icon_company-nav5-white.svg" alt="CSR"></figure>
+                                                <span class="header-nav-child__item__title">CSR</span>
+                                            </a>
+                                        </div>
+                                        <div class="header-nav-child__item">
+                                            <a href="https://www.chubu-ac.co.jp/company/environment">
+                                                <figure class="header-nav-child__item__image"><img src="assets/images/common/icon_company-nav6-gray.svg" alt="環境への取り組み"><img src="assets/images/common/icon_company-nav6-white.svg" alt="環境への取り組み"></figure>
+                                                <span class="header-nav-child__item__title">環境への取り組み</span>
+                                            </a>
+                                        </div>
+                                        <div class="header-nav-child__item">
+                                            <a href="https://www.chubu-ac.co.jp/company/sdgs">
+                                                <figure class="header-nav-child__item__image"><img src="assets/images/common/icon_company-nav7-gray.svg" alt="SDGs"><img src="assets/images/common/icon_company-nav7-white.svg" alt="SDGs"></figure>
+                                                <span class="header-nav-child__item__title">SDGs</span>
+                                            </a>
+                                        </div>
+                                        <div class="header-nav-child__item">
+                                            <a href="https://www.chubu-ac.co.jp/company/innovation">
+                                                <figure class="header-nav-child__item__image"><img src="assets/images/common/icon_company-nav8-gray.svg" alt="働き方改革"><img src="assets/images/common/icon_company-nav8-white.svg" alt="働き方改革"></figure>
+                                                <span class="header-nav-child__item__title">働き方改革</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="header-nav__item"><a href="https://www.chubu-ac.co.jp/recruit">採用</a></li>
+                        <li class="header-nav__item"><a href="support.html">製品サポート</a></li>
+                        <li class="header-contact"><a href="https://www.chubu-ac.co.jp/contact">お問い合わせ</a></li>
+                    </ul>
+                </div>
+            </nav>
+            <!-- ***** グローバルナビ *****-->
+        </div>
+    </div>
+    <span class="menu-button">
+        <i></i>
+    </span>
+</header>
+<!-- ***** ヘッダー ***** -->
+
+
+<main class="main">
+
+<!-- ***** キービジュアル ***** -->
+<div class="keyvisual keyvisual--support">
+    <div class="maxwidth sp_basewidth">
+        <div class="keyvisual__inner">
+            <h1 class="keyvisual__title" data-en="SUPPORT">製品ご利用お客様サポート</h1>
+        </div>
+    </div>
+</div>
+<!-- ***** キービジュアル ***** -->
+
+<!-- ***** ぱんくず ***** -->
+<div class="breadclumb">
+    <div class="maxwidth sp_basewidth">
+        <div class="breadclumb__inner">
+            <div class="breadclumb__item"><a href="https://www.chubu-ac.co.jp">HOME</a></div>
+            <div class="breadclumb__item">製品ご利用お客様サポート</div>
+        </div>
+    </div>
+</div>
+<!-- ***** ぱんくず ***** -->
+
+<!-- ***** サポートコンテンツ ***** -->
+<section class="sec">
+    <div class="maxwidth sp_basewidth">
+        <div class="Support-container">
+
+            <!-- サイドバー -->
+            <aside class="Support-sidebar" role="navigation" aria-label="サポートメニュー">
+                <button class="Support-mobile-toggle" aria-expanded="false" aria-controls="support-nav">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+                    <span>メニューを選択</span>
+                </button>
+                <nav class="Support-nav" id="support-nav">
+                    <a href="javascript:void(0)" class="Support-nav__item is-active" data-section="ai-chat" role="button" aria-current="true" tabindex="0">
+                        <span class="Support-nav__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12zM7 9h2v2H7V9zm4 0h2v2h-2V9zm4 0h2v2h-2V9z"/></svg>
+                        </span>
+                        <span>AIチャットサポート</span>
+                    </a>
+                    <a href="javascript:void(0)" class="Support-nav__item" data-section="faq" role="button" tabindex="0">
+                        <span class="Support-nav__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+                        </span>
+                        <span>よくあるご質問</span>
+                    </a>
+                    <a href="javascript:void(0)" class="Support-nav__item" data-section="manual" role="button" tabindex="0">
+                        <span class="Support-nav__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+                        </span>
+                        <span>取扱説明書ライブラリ</span>
+                    </a>
+                    <a href="javascript:void(0)" class="Support-nav__item" data-section="maintenance" role="button" tabindex="0">
+                        <span class="Support-nav__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+                        </span>
+                        <span>セルフメンテナンスガイド</span>
+                    </a>
+                    <a href="javascript:void(0)" class="Support-nav__item" data-section="error" role="button" tabindex="0">
+                        <span class="Support-nav__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/><path d="M12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg>
+                        </span>
+                        <span>エラーコードクイック検索</span>
+                    </a>
+                    <a href="javascript:void(0)" class="Support-nav__item" data-section="repair" role="button" tabindex="0">
+                        <span class="Support-nav__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </span>
+                        <span>修理・点検のご相談</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- メインコンテンツ -->
+            <div class="Support-main">
+
+                <!-- AIチャットサポート -->
+                <section id="ai-chat" class="Support-section is-active" aria-labelledby="ai-chat-title">
+                    <h2 class="Support-section__title" id="ai-chat-title">AIチャットサポート</h2>
+                    <p class="Chat-catchcopy">24時間365日。空調の「困った」をAIがその場で解決します</p>
+                    <p class="Support-section__description">空調に関するご質問やお困りごとをお気軽にお聞きください。AIアシスタントが24時間対応いたします。</p>
+                    <div class="Chat-iframe-wrapper">
+                        <iframe
+                            src="https://docsbot.ai/iframe/OCZi64iQ4Mo1B1bPF98P/8qFVCY2yBNnMeCccNg9Q"
+                            width="600"
+                            height="650"
+                            frameborder="0"
+                            allowtransparency="true"
+                            scrolling="no"
+                            title="AIチャットサポート"
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                    <p class="Chat-notice">※ AIによる自動応答のため、内容によっては正確にお答えできない場合がございます。</p>
+                </section>
+
+                <!-- よくあるご質問 -->
+                <section id="faq" class="Support-section" aria-labelledby="faq-title">
+                    <h2 class="Support-section__title" id="faq-title">よくあるご質問</h2>
+                    <p class="Support-section__description">お客様からよくいただくご質問をまとめました。</p>
+                    <div class="Faq-list" role="list">
+                        <div class="Faq-item" role="listitem">
+                            <button class="Faq-question" aria-expanded="false" aria-controls="faq-answer-1">
+                                <span class="Faq-question__icon" aria-hidden="true">Q</span>
+                                <span class="Faq-question__text">冷房・暖房が効きにくいのですが？</span>
+                                <span class="Faq-question__toggle" aria-hidden="true"></span>
+                            </button>
+                            <div class="Faq-answer" id="faq-answer-1">
+                                <div class="Faq-answer__inner">
+                                    <span class="Faq-answer__icon" aria-hidden="true">A</span>
+                                    <div class="Faq-answer__text">
+                                        フィルターの目詰まりや室外機周りの障害物を確認してください。まずは清掃と周囲の片付けをお試しください。
+                                        <br><a href="https://www.chubu-ac.co.jp/contact/" class="Faq-contact-link" target="_blank" rel="noopener">→ 解決しない場合はお問い合わせへ</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Faq-item" role="listitem">
+                            <button class="Faq-question" aria-expanded="false" aria-controls="faq-answer-2">
+                                <span class="Faq-question__icon" aria-hidden="true">Q</span>
+                                <span class="Faq-question__text">変な音がする・臭いがする</span>
+                                <span class="Faq-question__toggle" aria-hidden="true"></span>
+                            </button>
+                            <div class="Faq-answer" id="faq-answer-2">
+                                <div class="Faq-answer__inner">
+                                    <span class="Faq-answer__icon" aria-hidden="true">A</span>
+                                    <div class="Faq-answer__text">
+                                        「ポコポコ」音は換気によるものです。「酸っぱい臭い」は内部のカビ等の可能性があるため、専門洗浄をご相談ください。
+                                        <br><a href="https://www.chubu-ac.co.jp/contact/" class="Faq-contact-link" target="_blank" rel="noopener">→ 解決しない場合はお問い合わせへ</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Faq-item" role="listitem">
+                            <button class="Faq-question" aria-expanded="false" aria-controls="faq-answer-3">
+                                <span class="Faq-question__icon" aria-hidden="true">Q</span>
+                                <span class="Faq-question__text">リモコンにエラーが出て操作できません。</span>
+                                <span class="Faq-question__toggle" aria-hidden="true"></span>
+                            </button>
+                            <div class="Faq-answer" id="faq-answer-3">
+                                <div class="Faq-answer__inner">
+                                    <span class="Faq-answer__icon" aria-hidden="true">A</span>
+                                    <div class="Faq-answer__text">
+                                        「A0」などの表示がある場合、一度主電源（ブレーカー）を切って3分待ってから再起動してください。解消しない場合はコードを控えてご連絡ください。
+                                        <br><a href="https://www.chubu-ac.co.jp/contact/" class="Faq-contact-link" target="_blank" rel="noopener">→ 解決しない場合はお問い合わせへ</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 取扱説明書ライブラリ -->
+                <section id="manual" class="Support-section" aria-labelledby="manual-title">
+                    <h2 class="Support-section__title" id="manual-title">取扱説明書ライブラリ</h2>
+                    <p class="Support-section__description">お使いの製品の型番から、最新のマニュアルを確認できます。</p>
+                    <div class="Manual-guide">
+                        <h3 class="Manual-guide__title">型番シールの見方</h3>
+                        <div class="Manual-guide__image" aria-label="型番シールの位置を示すイラスト">
+                            <svg viewBox="0 0 200 150" aria-hidden="true">
+                                <rect x="20" y="20" width="160" height="100" rx="8" fill="#e0e0e0" stroke="#999" stroke-width="2"/>
+                                <rect x="30" y="30" width="80" height="50" rx="4" fill="#fff" stroke="#ccc"/>
+                                <text x="70" y="50" font-size="8" fill="#666" text-anchor="middle">吹き出し口</text>
+                                <rect x="120" y="80" width="50" height="30" rx="2" fill="#009B4C" stroke="#007a3c" stroke-width="2"/>
+                                <text x="145" y="92" font-size="6" fill="#fff" text-anchor="middle">型番シール</text>
+                                <text x="145" y="102" font-size="5" fill="#fff" text-anchor="middle">FXCP○○○</text>
+                                <line x1="145" y1="115" x2="145" y2="140" stroke="#009B4C" stroke-width="2" stroke-dasharray="4"/>
+                                <circle cx="145" cy="140" r="3" fill="#009B4C"/>
+                            </svg>
+                        </div>
+                        <p class="Manual-guide__caption">
+                            室内機の側面または前面パネルの内側に、型番シールが貼付されています。<br>
+                            「FXCP」「SZRC」などで始まる英数字が型番です。
+                        </p>
+                    </div>
+                    <div class="Button-center">
+                        <div class="Button Button--green">
+                            <a href="https://www.free.dtnet.daikin.co.jp/DT-NET/torisetu/search" target="_blank" rel="noopener">ダイキン公式サイトで説明書を探す</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- セルフメンテナンスガイド -->
+                <section id="maintenance" class="Support-section" aria-labelledby="maintenance-title">
+                    <h2 class="Support-section__title" id="maintenance-title">セルフメンテナンスガイド</h2>
+                    <p class="Support-section__description">日頃のお手入れで、エアコンの性能を維持し長持ちさせましょう。</p>
+                    <div class="Maintenance-grid">
+                        <div class="Maintenance-card">
+                            <h3 class="Maintenance-card__title">自分でできるケア</h3>
+                            <p class="Maintenance-card__subtitle">2週間に1度のフィルター掃除</p>
+                            <div class="Maintenance-step">
+                                <span class="Maintenance-step__number">STEP1</span>
+                                <div class="Maintenance-step__content">
+                                    <div class="Maintenance-step__image">
+                                        <img src="images/support_img_step1.jpg" srcset="images/support_img_step1.jpg 1x, images/support_img_step1@2x.jpg 2x" alt="フィルターの取り外し方">
+                                    </div>
+                                    <h4>取り外し</h4>
+                                    <p>前面パネルを開け、フィルターを外します。</p>
+                                </div>
+                            </div>
+                            <div class="Maintenance-step">
+                                <span class="Maintenance-step__number">STEP2</span>
+                                <div class="Maintenance-step__content">
+                                    <div class="Maintenance-step__image">
+                                        <img src="images/support_img_step2.jpg" srcset="images/support_img_step2.jpg 1x, images/support_img_step2@2x.jpg 2x" alt="フィルターの洗浄方法">
+                                    </div>
+                                    <h4>洗浄</h4>
+                                    <p>掃除機でホコリを吸い取るか、汚れがひどい場合はぬるま湯で洗い流します。</p>
+                                </div>
+                            </div>
+                            <div class="Maintenance-step">
+                                <span class="Maintenance-step__number">STEP3</span>
+                                <div class="Maintenance-step__content">
+                                    <div class="Maintenance-step__image">
+                                        <img src="images/support_img_step3.jpg" srcset="images/support_img_step3.jpg 1x, images/support_img_step3@2x.jpg 2x" alt="フィルターの乾燥方法">
+                                    </div>
+                                    <h4>乾燥</h4>
+                                    <p>水洗いした場合は、直射日光を避けて陰干しで完全に乾かしてから取り付けます。</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Maintenance-card">
+                            <h3 class="Maintenance-card__title">プロによる専門洗浄</h3>
+                            <p class="Maintenance-card__subtitle">分解洗浄のススメ</p>
+                            <div class="Maintenance-merit">
+                                <span class="Maintenance-merit__icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                </span>
+                                <div class="Maintenance-merit__content">
+                                    <h4>徹底除去</h4>
+                                    <p>フィルターの奥（熱交換器）に潜むカビ・細菌を、専用薬剤と高圧洗浄で一掃します。</p>
+                                </div>
+                            </div>
+                            <div class="Maintenance-merit">
+                                <span class="Maintenance-merit__icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                </span>
+                                <div class="Maintenance-merit__content">
+                                    <h4>節電効果</h4>
+                                    <p>汚れを取り除くことで熱効率が回復し、電気代の削減（約10〜20%）に繋がります。</p>
+                                </div>
+                            </div>
+                            <div class="Maintenance-merit">
+                                <span class="Maintenance-merit__icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                </span>
+                                <div class="Maintenance-merit__content">
+                                    <h4>寿命延長</h4>
+                                    <p>機械への負荷が軽減され、突然の故障リスクを大幅に下げることができます。</p>
+                                </div>
+                            </div>
+                            <div class="Button-center">
+                                <div class="Button">
+                                    <a href="https://www.chubu-ac.co.jp/contact/" target="_blank" rel="noopener">洗浄の見積依頼はこちら</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- エラーコードクイック検索 -->
+                <section id="error" class="Support-section" aria-labelledby="error-title">
+                    <h2 class="Support-section__title" id="error-title">エラーコードクイック検索</h2>
+                    <p class="Support-section__description">リモコンに表示されたエラーコードを入力して、原因を確認できます。</p>
+                    <div class="Error-search-box">
+                        <label for="error-search" class="sr-only">エラーコードを入力</label>
+                        <input type="text" id="error-search" class="Error-search-input" placeholder="エラーコードを入力（例：A0, E3, U4）" aria-describedby="error-search-hint">
+                        <span id="error-search-hint" class="sr-only">コードを入力すると自動的に絞り込まれます</span>
+                    </div>
+                    <div class="Error-table-wrapper">
+                        <table class="Error-table" role="table" aria-label="ダイキンエアコンエラーコード一覧">
+                            <thead>
+                                <tr>
+                                    <th scope="col">コード</th>
+                                    <th scope="col">種別</th>
+                                    <th scope="col">症状・内容</th>
+                                </tr>
+                            </thead>
+                            <tbody id="error-table-body">
+                                <tr><td class="Error-code">A0</td><td><span class="Error-type is-indoor">室内機</span></td><td>機種シリーズにより内容が異なります</td></tr>
+                                <tr><td class="Error-code">A1</td><td><span class="Error-type is-indoor">室内機</span></td><td>プリント基板のマイコンが正常に作動していない</td></tr>
+                                <tr><td class="Error-code">A3</td><td><span class="Error-type is-indoor">室内機</span></td><td>ドレンパン内の水位上昇によりフロートスイッチが作動</td></tr>
+                                <tr><td class="Error-code">A6</td><td><span class="Error-type is-indoor">室内機</span></td><td>ファンモータの不具合</td></tr>
+                                <tr><td class="Error-code">A7</td><td><span class="Error-type is-indoor">室内機</span></td><td>スイングモータの不具合により水平羽根が動かない</td></tr>
+                                <tr><td class="Error-code">A8</td><td><span class="Error-type is-indoor">室内機</span></td><td>電源電圧の不具合を検知</td></tr>
+                                <tr><td class="Error-code">A9</td><td><span class="Error-type is-indoor">室内機</span></td><td>電子膨張弁のコイルの不具合</td></tr>
+                                <tr><td class="Error-code">AF</td><td><span class="Error-type is-warning">室内機警報</span></td><td>ドレンポンプ停止中もドレンパン水位上昇が繰り返された</td></tr>
+                                <tr><td class="Error-code">AH</td><td><span class="Error-type is-indoor">室内機</span></td><td>オプション機器に不具合が発生</td></tr>
+                                <tr><td class="Error-code">AJ</td><td><span class="Error-type is-indoor">室内機</span></td><td>プリント基板の能力設定の不具合</td></tr>
+                                <tr><td class="Error-code">C1</td><td><span class="Error-type is-indoor">室内機</span></td><td>プリント基板とファン用基板間の通信不具合</td></tr>
+                                <tr><td class="Error-code">C4</td><td><span class="Error-type is-indoor">室内機</span></td><td>熱交換器液管温度サーミスタの不具合</td></tr>
+                                <tr><td class="Error-code">C5</td><td><span class="Error-type is-indoor">室内機</span></td><td>熱交換器中間温度またはガス管温度サーミスタの不具合</td></tr>
+                                <tr><td class="Error-code">C6</td><td><span class="Error-type is-indoor">室内機</span></td><td>プリント基板とファン用基板の通信不具合</td></tr>
+                                <tr><td class="Error-code">C9</td><td><span class="Error-type is-indoor">室内機</span></td><td>吸い込み温度サーミスタの不具合</td></tr>
+                                <tr><td class="Error-code">CC</td><td><span class="Error-type is-warning">室内機警報</span></td><td>湿度センサの不具合（運転は継続）</td></tr>
+                                <tr><td class="Error-code">CE</td><td><span class="Error-type is-warning">室内機警報</span></td><td>輻射センサまたは人検知・床温度センサのエラー</td></tr>
+                                <tr><td class="Error-code">CH</td><td><span class="Error-type is-indoor">室内機</span></td><td>室内機のエラーが発生</td></tr>
+                                <tr><td class="Error-code">CJ</td><td><span class="Error-type is-warning">室内機警報</span></td><td>リモコン内室内空気サーミスタの不具合</td></tr>
+                                <tr><td class="Error-code">E0</td><td><span class="Error-type is-outdoor">室外機</span></td><td>室外機の何らかの保護装置が作動</td></tr>
+                                <tr><td class="Error-code">E1</td><td><span class="Error-type is-outdoor">室外機</span></td><td>室内－室外機間の通信状態が正常でない</td></tr>
+                                <tr><td class="Error-code">E3</td><td><span class="Error-type is-outdoor">室外機</span></td><td>高圧圧力が上昇しすぎた</td></tr>
+                                <tr><td class="Error-code">E4</td><td><span class="Error-type is-outdoor">室外機</span></td><td>低圧圧力が低下しすぎた</td></tr>
+                                <tr><td class="Error-code">E5</td><td><span class="Error-type is-outdoor">室外機</span></td><td>圧縮機の過電流</td></tr>
+                                <tr><td class="Error-code">E6</td><td><span class="Error-type is-outdoor">室外機</span></td><td>インバータ圧縮機の過電流</td></tr>
+                                <tr><td class="Error-code">E7</td><td><span class="Error-type is-outdoor">室外機</span></td><td>ファンモータの不具合</td></tr>
+                                <tr><td class="Error-code">E9</td><td><span class="Error-type is-outdoor">室外機</span></td><td>電子膨張弁コイルの不具合</td></tr>
+                                <tr><td class="Error-code">F3</td><td><span class="Error-type is-outdoor">室外機</span></td><td>圧縮機吐出管温度が上昇しすぎた</td></tr>
+                                <tr><td class="Error-code">F6</td><td><span class="Error-type is-outdoor">室外機</span></td><td>チェック運転時に冷媒の過充填を検知</td></tr>
+                                <tr><td class="Error-code">H3</td><td><span class="Error-type is-outdoor">室外機</span></td><td>運転停止時、高圧圧力開閉器に導通がない</td></tr>
+                                <tr><td class="Error-code">H4</td><td><span class="Error-type is-outdoor">室外機</span></td><td>低圧圧力スイッチの不具合を検知</td></tr>
+                                <tr><td class="Error-code">H7</td><td><span class="Error-type is-outdoor">室外機</span></td><td>ファンモータの不具合を検知</td></tr>
+                                <tr><td class="Error-code">H9</td><td><span class="Error-type is-outdoor">室外機</span></td><td>外気サーミスタの不具合</td></tr>
+                                <tr><td class="Error-code">J1</td><td><span class="Error-type is-outdoor">室外機</span></td><td>高圧圧力センサーの不具合</td></tr>
+                                <tr><td class="Error-code">J2</td><td><span class="Error-type is-outdoor">室外機</span></td><td>定速圧縮機用電流センサーの不具合</td></tr>
+                                <tr><td class="Error-code">J3</td><td><span class="Error-type is-outdoor">室外機</span></td><td>吐出管サーミスタの不具合</td></tr>
+                                <tr><td class="Error-code">J5</td><td><span class="Error-type is-outdoor">室外機</span></td><td>圧縮機吸入管温度サーミスタの不具合</td></tr>
+                                <tr><td class="Error-code">J6</td><td><span class="Error-type is-outdoor">室外機</span></td><td>熱交換器温度サーミスタの不具合</td></tr>
+                                <tr><td class="Error-code">J7</td><td><span class="Error-type is-outdoor">室外機</span></td><td>室外機熱交換器中間サーミスタの不具合</td></tr>
+                                <tr><td class="Error-code">J8</td><td><span class="Error-type is-outdoor">室外機</span></td><td>液管温度サーミスタの不具合</td></tr>
+                                <tr><td class="Error-code">J9</td><td><span class="Error-type is-outdoor">室外機</span></td><td>過冷却熱交換器温度サーミスタの不具合</td></tr>
+                                <tr><td class="Error-code">JA</td><td><span class="Error-type is-outdoor">室外機</span></td><td>高圧圧力センサーの不具合</td></tr>
+                                <tr><td class="Error-code">JC</td><td><span class="Error-type is-outdoor">室外機</span></td><td>低圧圧力センサーの不具合</td></tr>
+                                <tr><td class="Error-code">L1</td><td><span class="Error-type is-outdoor">室外機</span></td><td>インバータ基板の不具合を検知</td></tr>
+                                <tr><td class="Error-code">L3</td><td><span class="Error-type is-outdoor">室外機</span></td><td>リアクタ表面温度サーミスタの不具合</td></tr>
+                                <tr><td class="Error-code">L4</td><td><span class="Error-type is-outdoor">室外機</span></td><td>インバータ基板放熱フィン温度が上昇しすぎた</td></tr>
+                                <tr><td class="Error-code">L5</td><td><span class="Error-type is-outdoor">室外機</span></td><td>インバータ圧縮機の過電流を検知</td></tr>
+                                <tr><td class="Error-code">L8</td><td><span class="Error-type is-outdoor">室外機</span></td><td>インバータ圧縮機の過負荷電流を検知</td></tr>
+                                <tr><td class="Error-code">L9</td><td><span class="Error-type is-outdoor">室外機</span></td><td>インバータ圧縮機の起動が完了しなかった</td></tr>
+                                <tr><td class="Error-code">LC</td><td><span class="Error-type is-outdoor">室外機</span></td><td>プリント基板間（インバータ基板と制御基板）の通信不具合</td></tr>
+                                <tr><td class="Error-code">P1</td><td><span class="Error-type is-warning">室外機警報</span></td><td>電源供給電圧不平衡を検出（運転は継続）</td></tr>
+                                <tr><td class="Error-code">P2</td><td><span class="Error-type is-system">システム</span></td><td>チェック運転中止（冷媒循環を阻害する要因を検出）</td></tr>
+                                <tr><td class="Error-code">P3</td><td><span class="Error-type is-outdoor">室外機</span></td><td>フィンサーマル部の温度が高温になりすぎた</td></tr>
+                                <tr><td class="Error-code">P4</td><td><span class="Error-type is-outdoor">室外機</span></td><td>圧縮機停止中に放熱フィン温度の不具合</td></tr>
+                                <tr><td class="Error-code">P8</td><td><span class="Error-type is-outdoor">室外機</span></td><td>冷媒自動充填運転が室内熱交換器凍結防止で停止</td></tr>
+                                <tr><td class="Error-code">P9</td><td><span class="Error-type is-info">情報</span></td><td>冷媒自動充填運転時の表示（エラーではありません）</td></tr>
+                                <tr><td class="Error-code">PA</td><td><span class="Error-type is-info">情報</span></td><td>冷媒自動充填運転時の表示（エラーではありません）</td></tr>
+                                <tr><td class="Error-code">PE</td><td><span class="Error-type is-info">情報</span></td><td>冷媒自動充填運転時の表示（エラーではありません）</td></tr>
+                                <tr><td class="Error-code">PJ</td><td><span class="Error-type is-outdoor">室外機</span></td><td>プリント基板の能力設定または組合せ不具合</td></tr>
+                                <tr><td class="Error-code">U0</td><td><span class="Error-type is-system">システム</span></td><td>システムの冷媒循環量が不足</td></tr>
+                                <tr><td class="Error-code">U1</td><td><span class="Error-type is-system">システム</span></td><td>三相電源の逆相または欠相を検知</td></tr>
+                                <tr><td class="Error-code">U2</td><td><span class="Error-type is-outdoor">室外機</span></td><td>インバータ電源回路の不足電圧または過電圧を検知</td></tr>
+                                <tr><td class="Error-code">U3</td><td><span class="Error-type is-system">システム</span></td><td>チェック運転が未完了</td></tr>
+                                <tr><td class="Error-code">U4</td><td><span class="Error-type is-system">システム</span></td><td>室内機と室外機間の通信不具合</td></tr>
+                                <tr><td class="Error-code">U5</td><td><span class="Error-type is-indoor">室内機</span></td><td>室内機とワイヤードリモコン間の通信不具合</td></tr>
+                                <tr><td class="Error-code">U8</td><td><span class="Error-type is-indoor">室内機</span></td><td>メインリモコンとサブリモコン間の通信不具合</td></tr>
+                                <tr><td class="Error-code">U9</td><td><span class="Error-type is-indoor">室内機</span></td><td>同一系統内の他室内機のエラーを検出</td></tr>
+                                <tr><td class="Error-code">UA</td><td><span class="Error-type is-system">システム</span></td><td>室内－室外の組み合わせが適切でない可能性</td></tr>
+                                <tr><td class="Error-code">UC</td><td><span class="Error-type is-warning">システム警告</span></td><td>集中制御機器用の集中アドレス設定が重複</td></tr>
+                                <tr><td class="Error-code">UE</td><td><span class="Error-type is-system">システム</span></td><td>室内機と集中制御機器間の通信不具合</td></tr>
+                                <tr><td class="Error-code">UF</td><td><span class="Error-type is-system">システム</span></td><td>系統未設定またはチェック運転時の不具合</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="Error-notice">
+                        <strong>備考：</strong>リモコンに上記以外のコードが出た場合も、まずはAIチャットに入力して詳細を確認してください。
+                    </p>
+                </section>
+
+                <!-- 修理・点検のご相談 -->
+                <section id="repair" class="Support-section" aria-labelledby="repair-title">
+                    <h2 class="Support-section__title" id="repair-title">修理・点検のご相談</h2>
+                    <div class="Repair-intro">
+                        <p class="Support-section__description">上記を確認しても解決しない場合は、こちらから修理・点検をお申し込みください。</p>
+                        <div class="Button">
+                            <a href="https://www.chubu-ac.co.jp/contact/" target="_blank" rel="noopener">修理受付フォームへ</a>
+                        </div>
+                    </div>
+                    <div class="Repair-advice">
+                        <p class="Repair-advice__title">スムーズな対応のために</p>
+                        <p>型番とエラーコードを添えていただくと、対応がスムーズになります。<br>型番シールの位置は「<a href="javascript:void(0);" onclick="window.switchSection('manual'); window.scrollTo({top: 0, behavior: 'smooth'}); history.pushState(null, '', '#manual');" class="Faq-contact-link" style="margin-top: 0;">取扱説明書ライブラリ</a>」でご確認いただけます。</p>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ***** サポートコンテンツ ***** -->
+
+</main>
+
+<!-- ***** お問い合わせ ***** -->
+<section class="sec C-Contact">
+    <div class="maxwidth sp_basewidth">
+        <div class="C-Contact__inner">
+            <h2 class="sec-en-title" data-en="CONTACT">お問い合わせ</h2>
+            <p class="C-Contact__text">お問い合わせ・資料請求はこちらから</p>
+            <div class="C-Contact__body">
+                <div class="C-Contact-tel">
+                    <p class="C-Contact-tel__title">電話でのお問い合わせ</p>
+                    <div class="C-Contact-tel__number">0563-35-3666</div>
+                </div>
+                <div class="C-Contact-mail">
+                    <p class="C-Contact-mail__title">フォームでのお問い合わせ</p>
+                    <div class="C-Contact-mail__link"><a href="https://www.chubu-ac.co.jp/contact">お問い合わせフォーム</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ***** お問い合わせ ***** -->
+
+
+<!-- ***** フッター ***** -->
+<footer class="footer">
+    <div class="maxwidth122 sp_basewidth">
+        <div class="footer__inner">
+            <div class="footer-top">
+                <div class="footer-top__inner">
+                    <div class="footer-logo">
+                        <a href="https://www.chubu-ac.co.jp">
+                            <span class="footer-logo__logo"><img src="assets/images/common/f-logo.png" srcset="assets/images/common/f-logo.png 1x, assets/images/common/f-logo@2x.png 2x" alt="中部エアクリーナー"></span>
+                            <span class="footer-name"><img src="assets/images/common/f-corp-name.svg" alt="中部エアクリーナー"></span>
+                        </a>
+                    </div>
+                    <div class="footer-rl"><a href="https://www.r-i.co.jp/index.html" target="_blank"><img src="assets/images/common/img_ri.jpg" srcset="assets/images/common/img_ri.jpg 1x, assets/images/common/img_ri@2x.jpg 2x" alt="R&I 中堅企業格付aaa"></a></div>
+                    <div class="footer-sbt"><a href="https://www.env.go.jp/earth/ondanka/supply_chain/gvc/files/SBT_syousai_all_20240301.pdf" target="_blank"><img src="assets/images/common/img_sbt.png" srcset="assets/images/common/img_sbt.png 1x, assets/images/common/img_sbt@2x.png 2x" alt="SBTネットゼロ認定取得"></a></div>
+                </div>
+                <div class="footer-middle">
+                    <dl class="footer-middle-data">
+                        <dt class="footer-middle-data__title">本社</dt>
+                        <dd class="footer-middledata__address">〒444-0524　愛知県西尾市吉良町荻原座甲48</dd>
+                    </dl>
+                    <dl class="footer-middle-data">
+                        <dt class="footer-middle-data__title">名古屋支店</dt>
+                        <dd class="footer-middledata__address">〒465-0002　愛知県名古屋市名東区引山4丁目623-2</dd>
+                    </dl>
+                    <dl class="footer-middle-data">
+                        <dt class="footer-middle-data__title">浜松営業所</dt>
+                        <dd class="footer-middledata__address">〒431-0201　静岡県浜松市中央区篠原町935-7</dd>
+                    </dl>
+                </div>
+                <p class="footer-policy sp"><a href="https://www.chubu-ac.co.jp/privacy">プライバシーポリシー</a></p>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-policy pc"><a href="https://www.chubu-ac.co.jp/privacy">プライバシーポリシー</a></p>
+                <div class="footer-copyright"><small>Copyright 株式会社中部エアークリーナー. All Rights Reserved.</small></div>
+            </div>
+            <div class="gotop"><a href="#"><img src="assets/images/common/img_gotop.svg"></a></div>
+        </div>
+    </div>
+</footer>
+<!-- ***** フッター ***** -->
+
+
+<!-- JS -->
+<script type='text/javascript' src='assets/js/jquery-3.6.0.min.js'></script>
+<script type='text/javascript' src='assets/js/ofi.min.js'></script>
+<script type='text/javascript' src='assets/js/common.js'></script>
+
+<script>
+(function() {
+    'use strict';
+
+    // ========== SPA セクション切り替え ==========
+    var sidebarItems = document.querySelectorAll('.Support-nav__item');
+    var sections = document.querySelectorAll('.Support-section');
+
+    // グローバルに公開
+    window.switchSection = function(sectionId) {
+        // アクティブクラスを切り替え
+        sidebarItems.forEach(function(item) {
+            item.classList.remove('is-active');
+            item.setAttribute('aria-current', 'false');
+        });
+        sections.forEach(function(section) {
+            section.classList.remove('is-active');
+        });
+
+        // 新しいセクションをアクティブに
+        var targetItem = document.querySelector('[data-section="' + sectionId + '"]');
+        var targetSection = document.getElementById(sectionId);
+
+        if (targetItem && targetSection) {
+            targetItem.classList.add('is-active');
+            targetItem.setAttribute('aria-current', 'true');
+            targetSection.classList.add('is-active');
+        }
+    }
+
+    // サイドバーナビゲーションのクリックイベント
+    sidebarItems.forEach(function(item) {
+        item.addEventListener('click', function(e) {
+            e.preventDefault();
+            var sectionId = this.getAttribute('data-section');
+            switchSection(sectionId);
+
+            // URLハッシュを更新
+            history.pushState(null, '', '#' + sectionId);
+
+            // モバイルメニューを閉じる
+            if (window.innerWidth <= 768) {
+                document.querySelector('.Support-nav').classList.remove('is-open');
+                document.querySelector('.Support-mobile-toggle').setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // キーボード操作対応
+        item.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                this.click();
+            }
+        });
+    });
+
+    // URLハッシュからセクションを読み込み
+    function loadSectionFromHash() {
+        var hash = window.location.hash.slice(1);
+        if (hash && document.getElementById(hash)) {
+            switchSection(hash);
+        }
+    }
+
+    // 初期読み込み時
+    loadSectionFromHash();
+
+    // ブラウザの戻る/進むボタン対応
+    window.addEventListener('popstate', loadSectionFromHash);
+
+    // ページ内リンク（#manual等）クリック時にセクション切り替え
+    document.addEventListener('click', function(e) {
+        var link = e.target.closest('a[href^="#"]');
+        if (link) {
+            var hash = link.getAttribute('href').slice(1);
+            if (hash && document.getElementById(hash)) {
+                e.preventDefault();
+                window.switchSection(hash);
+                history.pushState(null, '', '#' + hash);
+                // ページトップにスクロール
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+    });
+
+
+    // ========== モバイルメニュートグル ==========
+    var mobileMenuToggle = document.querySelector('.Support-mobile-toggle');
+    var sidebarNav = document.querySelector('.Support-nav');
+
+    if (mobileMenuToggle) {
+        mobileMenuToggle.addEventListener('click', function() {
+            var isExpanded = this.getAttribute('aria-expanded') === 'true';
+            this.setAttribute('aria-expanded', !isExpanded);
+            sidebarNav.classList.toggle('is-open');
+        });
+    }
+
+
+    // ========== FAQアコーディオン ==========
+    var faqQuestions = document.querySelectorAll('.Faq-question');
+
+    faqQuestions.forEach(function(question) {
+        question.addEventListener('click', function() {
+            var isOpen = this.classList.contains('is-open');
+            var answer = this.nextElementSibling;
+
+            // 現在のFAQをトグル
+            this.classList.toggle('is-open');
+            answer.classList.toggle('is-open');
+            this.setAttribute('aria-expanded', !isOpen);
+        });
+    });
+
+
+    // ========== エラーコード検索 ==========
+    var errorSearchInput = document.getElementById('error-search');
+    var errorTableBody = document.getElementById('error-table-body');
+    var errorRows = errorTableBody ? errorTableBody.querySelectorAll('tr') : [];
+
+    if (errorSearchInput) {
+        errorSearchInput.addEventListener('input', function() {
+            var searchTerm = this.value.toUpperCase().trim();
+
+            errorRows.forEach(function(row) {
+                var code = row.querySelector('.Error-code');
+                var description = row.querySelector('td:last-child');
+
+                if (code && description) {
+                    var codeText = code.textContent.toUpperCase();
+                    var descText = description.textContent.toUpperCase();
+
+                    if (codeText.indexOf(searchTerm) !== -1 || descText.indexOf(searchTerm) !== -1 || searchTerm === '') {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                }
+            });
+        });
+    }
+
+
+    // ========== スムーズスクロール（ページトップ） ==========
+    var gotopLink = document.querySelector('.gotop a');
+    if (gotopLink) {
+        gotopLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+})();
+</script>
+
+<!-- チャットボット（右下固定） -->
+<img src="images/bot-bear.png" alt="" class="bot-bear">
+
+<script type="text/javascript">window.DocsBotAI=window.DocsBotAI||{},DocsBotAI.init=function(e){return new Promise((t,r)=>{var n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src="https://widget.docsbot.ai/chat.js";let o=document.getElementsByTagName("script")[0];o.parentNode.insertBefore(n,o),n.addEventListener("load",()=>{let n;Promise.all([new Promise((t,r)=>{window.DocsBotAI.mount(Object.assign({}, e)).then(t).catch(r)}),(n=function e(t){return new Promise(e=>{if(document.querySelector(t))return e(document.querySelector(t));let r=new MutationObserver(n=>{if(document.querySelector(t))return e(document.querySelector(t)),r.disconnect()});r.observe(document.body,{childList:!0,subtree:!0})})})("#docsbotai-root"),]).then(()=>t()).catch(r)}),n.addEventListener("error",e=>{r(e.message)})})};</script>
+<script type="text/javascript">
+    DocsBotAI.init({
+        id: "OCZi64iQ4Mo1B1bPF98P/8qFVCY2yBNnMeCccNg9Q",
+        options: {
+            customCSS: `
+                .floating-button.has-label {
+                    padding: 0 24px;
+                }
+                .floating-button {
+                    height: 70px;
+                    font-size: 20px;
+                }
+                .floating-button-label {
+                    font-size: 20px;
+                }
+            `
+        }
+    });
+</script>
+
+</body>
+</html>
